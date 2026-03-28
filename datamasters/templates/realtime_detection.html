@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détection d'objets en temps réel</title>
+</head>
+<body>
+    <h1>Détection d'objets en temps réel</h1>
+    
+    <div>
+        <video id="video" width="640" height="480" autoplay></video>
+    </div>
+    
+    <canvas id="canvas" width="640" height="480"></canvas>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const context = canvas.getContext('2d');
+
+        // Accès à la webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then((stream) => {
+                video.srcObject = stream;
+            })
+            .catch((error) => {
+                console.error('Error accessing webcam:', error);
+            });
+
+        // Fonction pour dessiner les résultats de la détection
+        const drawResults = (results) => {
+            // Efface le canvas
+            context.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Dessine les cadres de détection ou les annotations sur la vidéo
+            // Utilisez les résultats reçus pour dessiner les annotations sur la vidéo
+        };
+
+        // Fonction pour envoyer l'image capturée au serveur pour la détection d'objets
+        const detectObjects = () => {
+            // Capturer l'image de la vidéo
+            context.drawImage(video, 0, 0, 640, 480);
+            const imageData = canvas.toDataURL('image/jpeg');
+
+            // Envoyer l'image capturée au serveur pour la détection d'objets
+            fetch('/detect-objects/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ image_data: imageData }),
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                // Afficher les résultats de la détection d'objets
+                drawResults(data.results);
+            })
+            .catch((error) => {
+                console.error('Error detecting objects:', error);
+            });
+        };
+
+        // Appeler la fonction de détection d'objets à intervalles réguliers
+        setInterval(detectObjects, 1000); // Appel toutes les secondes
+    </script>
+</body>
+</html>

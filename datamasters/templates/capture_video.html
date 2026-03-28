@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Capture Video</title>
+</head>
+<body>
+    <h2>Live Video Capture</h2>
+
+    <!-- Add a video element to display the webcam feed -->
+    <video id="video" width="640" height="480" autoplay playsinline></video>
+
+    <button id="capture-btn">Capture Image</button>
+
+    <script>
+        const video = document.getElementById('video');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+          .then((stream) => {
+            video.srcObject = stream;
+          })
+          .catch((error) => {
+            console.error('Error accessing webcam:', error);
+          });
+
+        document.getElementById('capture-btn').addEventListener('click', function() {
+            // Send an AJAX request to capture and predict the image
+            fetch('/display_prediction/', {
+                method: 'POST',
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Do something with the prediction result, for now, print it
+                console.log(data);
+            });
+        });
+    </script>
+</body>
+</html>

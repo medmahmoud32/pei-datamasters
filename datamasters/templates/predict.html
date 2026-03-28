@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Form</title>
+    <style>
+        .content {
+            margin-top: 1cm; /* Descendre le contenu de 3 cm depuis la barre de navigation */
+            margin-bottom: 1.5cm; /* Monter le contenu de 1.5 cm depuis le pied de page */
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Upload</button>
+        </form>
+
+        {% if resultat %}
+            <h2>Résultat :</h2>
+            <p>Classe prédite : {{ resultat.classe_predite }}</p>
+            <p>Probabilité : {{ resultat.probabilite }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+{% endblock %}

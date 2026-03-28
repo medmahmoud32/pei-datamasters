@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Détection d'objets en temps réel</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            function updatePredictions() {
+                // Effectuez une requête AJAX pour récupérer les prédictions en temps réel
+                $.get("/get_predictions/", function(data) {
+                    // Mettez à jour la zone d'affichage des prédictions avec les données reçues
+                    $("#predictions").html(data);
+                });
+            }
+
+            // Mettez à jour les prédictions toutes les X secondes (par exemple, toutes les 2 secondes)
+            setInterval(updatePredictions, 2000);
+        });
+    </script>
+</head>
+<body>
+    <h1>Détection d'objets en temps réel</h1>
+    <div id="predictions">
+        <!-- Cette zone sera mise à jour dynamiquement avec les prédictions en temps réel -->
+    </div>
+</body>
+</html>

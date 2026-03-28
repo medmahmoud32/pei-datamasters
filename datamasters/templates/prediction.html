@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Form</title>
+    <style>
+        .content {
+            margin-top: 1cm; /* Descendre le contenu de 3 cm depuis la barre de navigation */
+            margin-bottom: 1.5cm; /* Monter le contenu de 1.5 cm depuis le pied de page */
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Prediction Form</h1>
+
+        <form action="{% url 'predict' %}" method="post">
+            {% csrf_token %}
+            <label for="MoisturePercentage">Moisture Percentage:</label>
+            <input type="number" id="MoisturePercentage" name="MoisturePercentage" step="0.01" required><br><br>
+
+            <label for="Humidity">Humidity:</label>
+            <input type="number" id="Humidity" name="Humidity" step="0.01" required><br><br>
+
+            <label for="Heatcelcius">Heat (in Celsius):</label>
+            <input type="number" id="Heatcelcius" name="Heatcelcius" step="0.01" required><br><br>
+
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+</body>
+</html>
+{% endblock %}

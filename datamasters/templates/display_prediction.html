@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Display Prediction</title>
+</head>
+<body>
+    <h2>Prediction Result</h2>
+    <div id="prediction-result"></div>
+
+    <script>
+        // Display the prediction result received from the server
+        const predictionResultDiv = document.getElementById('prediction-result');
+
+        // Fetch the prediction result from the server
+        fetch('/display_prediction/', {
+            method: 'POST',
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Display the prediction result on the page
+            predictionResultDiv.innerText = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results</title>
+    <script>
+        const eventSource = new EventSource('/detection_results_stream/');
+
+        eventSource.onmessage = function(event) {
+            const detectionResult = event.data;
+            // Mettre à jour l'interface utilisateur avec le nouveau résultat de détection
+            document.getElementById('detection-results').innerHTML += detectionResult;
+        };
+
+        eventSource.onerror = function(event) {
+            console.error('Erreur lors de la réception des événements Server-Sent:', event);
+        };
+    </script>
+</head>
+<body>
+    <h1>Résultats de la détection en temps réel :</h1>
+    <div id="detection-results"></div>
+</body>
+</html>

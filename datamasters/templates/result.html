@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat de la prédiction</title>
+    <style>
+        .content {
+            margin-top: 1cm; /* Descendre le contenu de 3 cm depuis la barre de navigation */
+            margin-bottom: 1.5cm; /* Monter le contenu de 1.5 cm depuis le pied de page */
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Résultat de la prédiction</h1>
+
+        {% if prediction == 1 %}
+            <p>Le résultat de la prédiction est : {{ prediction }}</p>
+            <div style="width:100%;height:0;padding-bottom:100%;position:relative;"><iframe src="https://giphy.com/embed/zHzVtebjbbMZbAYmEd" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div>
+            <p><a href="https://giphy.com/gifs/Corolle-zHzVtebjbbMZbAYmEd">via GIPHY</a></p>
+        {% elif prediction %}
+            <p>Le résultat de la prédiction est : {{ prediction }}</p>
+        {% else %}
+            <p>Aucun résultat disponible pour le moment.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <title>Chart from Django Data</title>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 600px; /* Set the desired width */
+            height: 550px; /* Set the desired height */
+            margin: auto; /* Center the container if needed */
+        }
+
+        #myChart {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+    
+    <script>
+        // Debugging: Print the raw data passed to the template
+        console.log("Raw df1: ", '{{ df1|escapejs|safe }}');
+        console.log("Raw df: ", '{{ df|escapejs|safe }}');
+
+        var myList = '{{ df1|escapejs|safe }}'.split("'");
+        myList.shift();
+        myList.pop();
+        var formattedString = myList.join('');
+        var labels = formattedString.split(', ');
+
+        var myString = '{{ df|escapejs|safe }}';
+        var cleanedString = myString.slice(1, -1);
+        var data = cleanedString.split(', ').map(Number);
+
+        console.log("Labels: ", labels);
+        console.log("Data: ", data);
+
+        const ctx = document.getElementById('myChart').getContext('2d');
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Humidity',
+                    data: data,
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true, // Ensure the chart resizes properly
+                maintainAspectRatio: false, // Allow the chart to fill the specified dimensions
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

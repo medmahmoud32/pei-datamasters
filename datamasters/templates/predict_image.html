@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prédiction en temps réel</title>
+</head>
+<body>
+    <h1>Prédiction en temps réel</h1>
+    <video id="video" width="640" height="480" controls autoplay></video>
+
+    <script>
+        const video = document.getElementById('video');
+
+        const source = new MediaSource();
+        video.src = URL.createObjectURL(source);
+
+        const socket = new WebSocket('ws://localhost:8000/predict_real_time/');
+
+        socket.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+
+            // Décodez l'image et affichez-la dans la vidéo
+            const image = new Image();
+            image.onload = function() {
+                video.srcObject = null;
+                video.src = image.src;
+            };
+            image.src = 'data:image/jpeg;base64,' + data.image;
+        };
+    </script>
